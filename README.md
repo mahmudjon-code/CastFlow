@@ -5,6 +5,7 @@ Android prototype for testing wireless-display prerequisites on phones without a
 ## Version 0.1.0
 - Wi-Fi Direct peer discovery.
 - Optional peer-to-peer connection test.
+- H.264 encoder availability check.
 - Android MediaProjection permission and local frame-capture probe.
 - No accounts, ads, analytics, or TV-side installation.
 
