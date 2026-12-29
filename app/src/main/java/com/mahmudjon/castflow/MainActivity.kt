@@ -284,7 +284,7 @@ class MainActivity : ComponentActivity() {
         items.forEach { peer ->
             val name = peer.deviceName.ifBlank { "Устройство без имени" }
             val item = TextView(this).apply {
-                text = "$name\n\${peer.deviceAddress}"
+                text = "$name\n${peer.deviceAddress}"
                 textSize = 14f
                 setTextColor(Color.rgb(43, 55, 73))
                 setPadding(dp(14), dp(14), dp(14), dp(14))
@@ -299,7 +299,7 @@ class MainActivity : ComponentActivity() {
             item.tag = peer.deviceAddress
             devices.addView(item, marginParams(bottom = 8))
         }
-        setStatus("Найдено устройств: \${items.size}", "Выбери нужное устройство в списке.")
+        setStatus("Найдено устройств: ${items.size}", "Выбери нужное устройство в списке.")
     }
 
     private fun refreshDeviceSelection() {
@@ -322,7 +322,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun connect(peer: WifiP2pDevice) {
-        setStatus("Отправляем запрос", "Пробуем установить соединение с \${peer.deviceName.ifBlank { "устройством" }}.")
+        setStatus("Отправляем запрос", "Пробуем установить соединение с ${peer.deviceName.ifBlank { "устройством" }}.")
         val config = WifiP2pConfig().apply { deviceAddress = peer.deviceAddress }
         p2p.connect(channel, config, object : WifiP2pManager.ActionListener {
             override fun onSuccess() {
