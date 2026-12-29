@@ -81,9 +81,13 @@ class CaptureTestService : Service() {
     }
 
     private fun releaseResources() {
-        display?.release(); display = null
-        reader?.close(); reader = null
-        projection?.stop(); projection = null
+        display?.release()
+        display = null
+        reader?.close()
+        reader = null
+        val activeProjection = projection
+        projection = null
+        activeProjection?.stop()
     }
 
     private fun createChannel() {
