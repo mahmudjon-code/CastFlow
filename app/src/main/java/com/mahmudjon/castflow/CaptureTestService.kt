@@ -87,7 +87,7 @@ class CaptureTestService : Service() {
         reader = null
         val activeProjection = projection
         projection = null
-        if (stopProjection) activeProjection?.stop()
+        if (stopProjection) if (stopProjection) activeProjection?.stop()
     }
 
     private fun createChannel() {
