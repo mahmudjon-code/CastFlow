@@ -61,8 +61,11 @@ class CaptureTestService : Service() {
         val metrics = DisplayMetrics()
         @Suppress("DEPRECATION")
         (getSystemService(Context.WINDOW_SERVICE) as WindowManager).defaultDisplay.getRealMetrics(metrics)
-        val w = metrics.widthPixels.coerceAtLeast(1)
-        val h = metrics.heightPixels.coerceAtLeast(1)
+        val originalWidth = metrics.widthPixels.coerceAtLeast(1)
+        val originalHeight = metrics.heightPixels.coerceAtLeast(1)
+        val scale = minOf(1f, 720f / maxOf(originalWidth, originalHeight).toFloat())
+        val w = (originalWidth * scale).toInt().coerceAtLeast(1)
+        val h = (originalHeight * scale).toInt().coerceAtLeast(1)
         reader = ImageReader.newInstance(w, h, android.graphics.PixelFormat.RGBA_8888, 2)
         reader?.setOnImageAvailableListener({ source ->
             val frame = source.acquireLatestImage()
