@@ -1,6 +1,8 @@
 package com.mahmudjon.castflow
 
 import android.Manifest
+import android.media.MediaCodecList
+import android.media.MediaFormat
 import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -60,7 +62,7 @@ class MainActivity : ComponentActivity() {
         p2p = getSystemService(Context.WIFI_P2P_SERVICE) as WifiP2pManager
         channel = p2p.initialize(this, mainLooper, null)
         render()
-        showStatus("Готово. Запусти поиск устройств.")
+        showStatus("Готово. H.264: " + h264Status() + ". Запусти поиск устройств.")
     }
 
     private fun render() {
@@ -171,6 +173,11 @@ class MainActivity : ComponentActivity() {
         override fun onSuccess() { showStatus(message) }
         override fun onFailure(reason: Int) { showStatus(message + " P2P: " + reasonLabel(reason)) }
     }
+
+    private fun h264Status(): String = try {
+        val format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, 1280, 720)
+        if (MediaCodecList(MediaCodecList.REGULAR_CODECS).findEncoderForFormat(format) != null) "кодировщик найден" else "кодировщик не найден"
+    } catch (_: Exception) { "проверка недоступна" }
 
     private fun reasonLabel(reason: Int) = when (reason) {
         WifiP2pManager.P2P_UNSUPPORTED -> "Wi-Fi Direct не поддерживается"
