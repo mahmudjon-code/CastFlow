@@ -51,7 +51,7 @@ class CaptureTestService : Service() {
         val manager = getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
         projection = manager.getMediaProjection(code, data)
         projection?.registerCallback(object : MediaProjection.Callback() {
-            override fun onStop() { releaseResources(); stopSelf() }
+            override fun onStop() { releaseResources(stopProjection = false); stopSelf() }
         }, null)
         probeFrame()
         return START_NOT_STICKY
@@ -80,14 +80,14 @@ class CaptureTestService : Service() {
             DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, reader?.surface, null, null)
     }
 
-    private fun releaseResources() {
+    private fun releaseResources(stopProjection: Boolean = true) {
         display?.release()
         display = null
         reader?.close()
         reader = null
         val activeProjection = projection
         projection = null
-        activeProjection?.stop()
+        if (stopProjection) activeProjection?.stop()
     }
 
     private fun createChannel() {
