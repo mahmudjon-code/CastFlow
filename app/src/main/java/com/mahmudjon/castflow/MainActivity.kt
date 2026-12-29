@@ -94,7 +94,7 @@ class MainActivity : ComponentActivity() {
         })
         root.addView(button("Остановить проверку") {
             stopService(Intent(this, CaptureTestService::class.java))
-            p2p.cancelConnect(channel, actionListener("Проверка остановлена."))
+            p2p.removeGroup(channel, actionListener("Проверка остановлена."))
         })
         root.addView(TextView(this).apply {
             text = "Найденные устройства"; textSize = 18f; setTextColor(0xFF111827.toInt())
@@ -132,13 +132,16 @@ class MainActivity : ComponentActivity() {
                 addAction(WifiP2pManager.WIFI_P2P_STATE_CHANGED_ACTION)
                 addAction(WifiP2pManager.WIFI_P2P_PEERS_CHANGED_ACTION)
             }
-            if (Build.VERSION.SDK_INT >= 33) registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
-            else @Suppress("DEPRECATION") registerReceiver(receiver, filter)
+            if (Build.VERSION.SDK_INT >= 33) registerReceiver(receiver, filter, Context.RECEIVER_EXPORTED)
+            else { registerReceiver(receiver, filter) }
             registered = true
         }
         showStatus("Поиск Wi-Fi Direct устройств запущен…")
         p2p.discoverPeers(channel, object : WifiP2pManager.ActionListener {
-            override fun onSuccess() { showStatus("Поиск запущен. Ожидаю список устройств…") }
+            override fun onSuccess() {
+                showStatus("Поиск запущен. Ожидаю список устройств…")
+                p2p.requestPeers(channel) { peers -> displayPeers(peers.deviceList.toList()) }
+            }
             override fun onFailure(reason: Int) { showStatus("Поиск не запущен: " + reasonLabel(reason)) }
         })
     }
