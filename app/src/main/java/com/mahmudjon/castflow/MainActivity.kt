@@ -284,7 +284,7 @@ class MainActivity : ComponentActivity() {
         items.forEach { peer ->
             val name = peer.deviceName.ifBlank { "Устройство без имени" }
             val item = TextView(this).apply {
-                text = "$name\\n\${peer.deviceAddress}"
+                text = "$name\n\${peer.deviceAddress}"
                 textSize = 14f
                 setTextColor(Color.rgb(43, 55, 73))
                 setPadding(dp(14), dp(14), dp(14), dp(14))
